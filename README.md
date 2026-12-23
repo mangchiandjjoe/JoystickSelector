@@ -103,7 +103,7 @@ powershell -ExecutionPolicy Bypass -File .\build-all.ps1
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the full release history. Every binary release on [GitHub Releases](https://github.com/mangchiandjjoe/JoySelector/releases) includes a changelog section.
+See [CHANGELOG.md](CHANGELOG.md) for the full release history. Every binary release on [GitHub Releases](https://github.com/mangchiandjjoe/JoystickSelector/releases) includes a changelog section.
 
 ## Open Source Used
 
