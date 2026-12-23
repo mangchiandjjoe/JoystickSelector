@@ -34,6 +34,22 @@
 - **Window Position Persistence**
   - Remembers the main window's position, size, and maximized state across restarts with multi-monitor safety.
 
+## How to Use
+
+1. **Run JoySelector**: Launch `dist\JoySelector.exe` (no installation or .NET runtime required). Pass `--minimized` to start directly in the system tray.
+2. **Add a Target Application (`.exe`)**: Click **`+ Add`** in the left sidebar or **drag & drop** the application's `.exe` file onto the window.
+   - JoySelector automatically detects whether the binary is `x64` or `x86` (32-bit).
+3. **Select Joysticks**: On the right panel (sorted alphabetically), **check** the joysticks you want the application to see and **uncheck** the ones you want to hide.
+   - Selections are **saved and applied automatically** on every toggle.
+   - If the target app is inside a protected folder (e.g., `C:\Program Files\...`), click **`Save & Apply`** and approve the **Restart as Administrator** prompt to write the proxy files.
+4. **Launch Normally**: Start the target application as usual (Steam, EA App, shortcut, etc.) or click **`▶ Launch App`**. The saved joystick selection is automatically applied to that specific `.exe`.
+   - Status shows **`Active`** when applied, **`Needs Save`** if proxy files have not been written yet (e.g., missing folder write permission), and **`Disabled`** when turned off.
+5. **Disable or Restore Anytime**: Uncheck **`Profile Enabled`** or click **`Disable & Remove Proxy`** to remove JoySelector's proxy files and restore any backed-up original DLLs (`.joyorder.bak`).
+6. **System Tray & Extras**:
+   - Closing the window minimizes it to the system tray (right-click the icon for quick toggles, launch, backup/restore, debug log viewer, and language switching).
+   - Switch **Language** (`English` / `한국어` / `日本語` / `简体中文`) or **Storage Format** (`JSON` / `YAML`) from the bottom-left sidebar.
+   - Use **`Debug Log`** to inspect `<TargetAppDir>\joyorder_debug.log` and `%AppData%\JoyOrder\error.log`.
+
 ---
 
 ## 한국어 소개
@@ -46,6 +62,22 @@
 - **USB 분리·허브 스위치 조작 불필요**: 조이스틱 디바이스 간 충돌이 발생하거나 불필요한 입력을 보내는 디바이스를 소프트웨어적으로 비활성화할 수 있어, 매번 USB 케이블을 뽑거나 USB 허브 스위치를 일일이 켜고 끄지 않아도 됩니다.
 - **실행 파일(`.exe`)별 개별 설정**: 선택된 어플리케이션의 실행 파일별로 서로 다른 조이스틱 활성/비활성 설정을 저장하고 자동으로 적용할 수 있습니다(같은 폴더에 여러 `.exe`가 있어도 개별 적용).
 - **바이너리 실행 자동 인식 및 설정 적용**: 대상 바이너리(`.exe`)를 지정해 두면, 해당 실행 파일이 실행될 때 자동으로 이를 인식하여 저장된 조이스틱 설정을 적용해 줍니다(평소처럼 직접 실행해도 자동 적용).
+
+## 사용법
+
+1. **JoySelector 실행**: `dist\JoySelector.exe`를 실행합니다(별도 설치나 .NET 런타임 불필요). `--minimized` 옵션을 주면 시작 시 바로 시스템 트레이로 들어갑니다.
+2. **대상 어플리케이션(`.exe`) 추가**: 좌측 상단의 **`+ Add`** 버튼을 누르거나 실행 파일(`.exe`)을 창으로 **드래그 앤 드롭**합니다.
+   - 64비트(`x64`) / 32비트(`x86`) 아키텍처가 자동으로 판별됩니다.
+3. **조이스틱 선택(활성/비활성)**: 오른쪽 목록(사전순 정렬)에서 해당 앱이 인식할 조이스틱은 **체크(`Active`)**, 숨길 조이스틱은 **체크 해제(`Hidden`)**합니다.
+   - 체크박스를 변경할 때마다 설정이 **자동 저장·적용**됩니다.
+   - `C:\Program Files\...`처럼 쓰기 권한이 제한된 폴더의 앱은 **`Save & Apply`**를 누른 뒤 **관리자 권한으로 다시 시작** 안내에서 **예(Yes)**를 선택하면 바로 **`Active`**로 적용됩니다.
+4. **어플리케이션 실행**: Steam, EA App, 바로가기 등 평소대로 대상 앱을 실행하거나 **`▶ Launch App`** 버튼을 누르면 해당 `.exe` 전용 조이스틱 설정이 자동으로 적용됩니다.
+   - 목록 상태: **`Active`**(정상 적용됨) / **`Needs Save`**(대상 폴더에 아직 미적용 또는 권한 부족) / **`Disabled`**(비활성화됨)
+5. **해제 및 원복**: **`Profile Enabled`**를 끄거나 **`Disable & Remove Proxy`**를 누르면 프록시 파일과 `joyorder.ini`가 제거되고, 기존에 백업된 원본 DLL(`.joyorder.bak`)이 자동 복원됩니다.
+6. **트레이 및 부가 기능**:
+   - 창을 닫으면(`X`) 시스템 트레이로 최소화되며, 아이콘을 **우클릭**해 빠른 활성/비활성, 실행, 백업/복원, 디버그 로그 보기, 언어 변경을 할 수 있습니다.
+   - 좌측 하단에서 **언어**(`English` / `한국어` / `日本語` / `简体中文`) 및 **저장 형식**(`JSON` / `YAML`)을 실시간으로 바꿀 수 있습니다.
+   - **`Debug Log`** 버튼으로 대상 앱 프록시 로그(`joyorder_debug.log`)와 앱 오류 로그(`error.log`)를 바로 확인할 수 있습니다.
 
 ## Running
 
