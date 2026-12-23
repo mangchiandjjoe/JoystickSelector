@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - Added **Simplified Chinese (`zh-CN` / 简体中文)** localization and `Microsoft YaHei` UI font fallback.
 
+### Fixed
+- Detect missing write permissions on protected folders (such as `C:\Program Files\...`), highlight the status bar warning in amber, and offer a one-click **Restart as Administrator** prompt when clicking **Save & Apply**.
+
 ### Changed
 - Automatically save and apply (`joyorder.ini` + proxy DLLs) immediately whenever a joystick checkbox is toggled, even before pressing **Save & Apply** manually.
 - Sorted the right-hand joystick device list alphabetically by name (case-insensitive, with stable key tie-breaker).

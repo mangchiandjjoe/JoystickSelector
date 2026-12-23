@@ -5,7 +5,7 @@ using JoyOrder.App.Models;
 
 namespace JoyOrder.App.Services;
 
-public sealed record DeploymentResult(bool Success, string Message, IReadOnlyList<string> DeployedFiles);
+public sealed record DeploymentResult(bool Success, string Message, IReadOnlyList<string> DeployedFiles, bool RequiresElevation = false);
 
 public sealed class ProxyDeploymentService
 {
@@ -178,7 +178,7 @@ public sealed class ProxyDeploymentService
         }
         catch (UnauthorizedAccessException)
         {
-            return new DeploymentResult(false, LocalizationService.Instance["DeployNoWriteAccess"], deployedFiles);
+            return new DeploymentResult(false, LocalizationService.Instance["DeployNoWriteAccess"], deployedFiles, RequiresElevation: true);
         }
         catch (IOException ex)
         {

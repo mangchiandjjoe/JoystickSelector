@@ -81,6 +81,7 @@ public partial class App : System.Windows.Application
         _viewModel = new MainViewModel(profileStore, enumerator, deploymentService);
         _viewModel.LoadAndInitialize();
         _viewModel.RequestOpenLogViewer += (_, _) => Dispatcher.Invoke(ShowLogViewerWindow);
+        _viewModel.RequestElevateAsAdmin += (_, targetDir) => Dispatcher.Invoke(() => PromptRestartAsAdmin(targetDir));
 
         _mainWindow = new MainWindow(_viewModel);
         _mainWindow.MinimizedToTray += (_, _) =>
@@ -303,6 +304,45 @@ public partial class App : System.Windows.Application
         _logViewerWindow.Closed += (_, _) => _logViewerWindow = null;
         _logViewerWindow.Show();
         _logViewerWindow.Activate();
+    }
+
+    private void PromptRestartAsAdmin(string targetDir)
+    {
+        var loc = LocalizationService.Instance;
+        var choice = System.Windows.MessageBox.Show(
+            loc.Format("PromptElevateBody", targetDir),
+            loc["PromptElevateTitle"],
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+
+        if (choice != MessageBoxResult.Yes)
+            return;
+
+        string? exePath = Environment.ProcessPath;
+        if (string.IsNullOrWhiteSpace(exePath))
+            return;
+
+        try
+        {
+            _viewModel?.SaveSettingsOnly();
+            try
+            {
+                _singleInstanceMutex?.ReleaseMutex();
+                _singleInstanceMutex?.Dispose();
+                _singleInstanceMutex = null;
+            }
+            catch { }
+
+            var psi = new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = exePath,
+                UseShellExecute = true,
+                Verb = "runas"
+            };
+            System.Diagnostics.Process.Start(psi);
+            ExitApplication();
+        }
+        catch { }
     }
 
     private void ExitApplication()

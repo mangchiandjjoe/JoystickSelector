@@ -98,6 +98,8 @@
   "DeployMissingResFmt": "内蔵プロキシDLLリソースが見つかりません: {0}",
   "DeploySuccessFmt": "{0} プロキシ適用完了 ({1})",
   "DeployNoWriteAccess": "対象フォルダへの書き込み権限がありません。管理者権限で実行してください。",
+  "PromptElevateTitle": "管理者権限が必要です",
+  "PromptElevateBody": "対象フォルダへの書き込み権限がありません:\n{0}\n\nJoySelector を管理者として再起動して適用しますか？",
   "DeployFileInUseFmt": "ファイルが使用中です (対象アプリを終了してください): {0}",
   "DeployFailedFmt": "プロキシ適用に失敗しました: {0}",
   "LogWinTitle": "JoySelector — デバッグログビューアー",

@@ -514,7 +514,19 @@
         <Border Grid.Row="1" Background="#0B1220" BorderBrush="#1E293B" BorderThickness="0,1,0,0" Padding="14,7">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Right" Text="{Binding TrayStatusText}" FontSize="11.5" Foreground="#60A5FA" Margin="12,0,0,0"/>
-                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#CBD5E1" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12" TextTrimming="CharacterEllipsis">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#CBD5E1"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasUnsavedChanges}" Value="True">
+                                    <Setter Property="Foreground" Value="#FCD34D"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
             </DockPanel>
         </Border>
     </Grid>

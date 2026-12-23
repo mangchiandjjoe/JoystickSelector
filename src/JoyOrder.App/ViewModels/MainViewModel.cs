@@ -153,6 +153,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public event EventHandler? ProfilesChanged;
     public event EventHandler? RequestOpenLogViewer;
+    public event EventHandler<string>? RequestElevateAsAdmin;
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public MainViewModel(
@@ -328,6 +329,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : $"[{SelectedProfile.ExeName}] {res.Message}";
         HasUnsavedChanges = !res.Success;
         ProfilesChanged?.Invoke(this, EventArgs.Empty);
+
+        if (!res.Success && res.RequiresElevation)
+        {
+            RequestElevateAsAdmin?.Invoke(this, SelectedProfile.DirectoryPath);
+        }
     }
 
     public void EnableDebugLogAndApplyForSelected()

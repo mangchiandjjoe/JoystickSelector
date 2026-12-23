@@ -98,6 +98,8 @@
   "DeployMissingResFmt": "필수 프록시 DLL 리소스가 누락되었습니다: {0}",
   "DeploySuccessFmt": "{0} 프록시 적용 완료 ({1})",
   "DeployNoWriteAccess": "대상 폴더에 쓰기 권한이 없습니다. 관리자 권한으로 실행하거나 폴더 권한을 확인하세요.",
+  "PromptElevateTitle": "관리자 권한 필요",
+  "PromptElevateBody": "대상 폴더에 쓰기 권한이 없습니다:\n{0}\n\nJoySelector를 관리자 권한으로 다시 시작하여 적용할까요?",
   "DeployFileInUseFmt": "파일이 사용 중이거나 접근할 수 없습니다 (대상 앱을 먼저 종료하세요): {0}",
   "DeployFailedFmt": "프록시 적용 실패: {0}",
   "LogWinTitle": "JoySelector — 디버그 로그 뷰어",

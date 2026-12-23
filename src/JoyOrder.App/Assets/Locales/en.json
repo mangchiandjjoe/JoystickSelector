@@ -98,6 +98,8 @@
   "DeployMissingResFmt": "Missing embedded proxy DLL resource: {0}",
   "DeploySuccessFmt": "{0} proxy deployed ({1})",
   "DeployNoWriteAccess": "No write permission to target folder. Run as Administrator or check folder permissions.",
+  "PromptElevateTitle": "Administrator Permission Required",
+  "PromptElevateBody": "JoySelector does not have write permission to the target folder:\n{0}\n\nRestart JoySelector as Administrator to apply this profile?",
   "DeployFileInUseFmt": "File is in use (close the target app first): {0}",
   "DeployFailedFmt": "Proxy deployment failed: {0}",
   "LogWinTitle": "JoySelector — Debug Log Viewer",

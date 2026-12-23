@@ -98,6 +98,8 @@
   "DeployMissingResFmt": "缺少内置代理 DLL 资源：{0}",
   "DeploySuccessFmt": "{0} 代理已部署（{1}）",
   "DeployNoWriteAccess": "没有目标文件夹的写入权限。请以管理员身份运行或检查文件夹权限。",
+  "PromptElevateTitle": "需要管理员权限",
+  "PromptElevateBody": "没有以下目标文件夹的写入权限：\n{0}\n\n是否以管理员身份重新启动 JoySelector 并应用配置？",
   "DeployFileInUseFmt": "文件正在使用中（请先关闭目标应用）：{0}",
   "DeployFailedFmt": "代理部署失败：{0}",
   "LogWinTitle": "JoySelector — 调试日志查看器",
