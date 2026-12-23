@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.IO;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
@@ -43,6 +44,10 @@ public partial class MainWindow : Window
         }
         catch { }
 
+        UpdateWindowTitle();
+        LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
+        Closed += (_, _) => LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
+
         RestoreWindowBounds(_viewModel.MainWindowBounds);
 
         Loaded += (_, _) =>
@@ -58,6 +63,27 @@ public partial class MainWindow : Window
         LocationChanged += (_, _) => ScheduleBoundsSave();
         SizeChanged += (_, _) => ScheduleBoundsSave();
         StateChanged += (_, _) => ScheduleBoundsSave();
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e) => UpdateWindowTitle();
+
+    private void UpdateWindowTitle()
+    {
+        var ver = Assembly.GetExecutingAssembly().GetName().Version;
+        string verText = ver != null ? $"v{ver.Major}.{ver.Minor}.{Math.Max(0, ver.Build)}" : string.Empty;
+        string rawTitle = LocalizationService.Instance["AppTitle"];
+        if (!string.IsNullOrEmpty(verText) && rawTitle.StartsWith("JoySelector ", StringComparison.Ordinal))
+        {
+            Title = $"JoySelector {verText} {rawTitle["JoySelector ".Length..]}";
+        }
+        else if (!string.IsNullOrEmpty(verText))
+        {
+            Title = $"{rawTitle} ({verText})";
+        }
+        else
+        {
+            Title = rawTitle;
+        }
     }
 
     private void RestoreWindowBounds(WindowBounds? bounds)
