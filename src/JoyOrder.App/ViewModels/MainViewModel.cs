@@ -409,8 +409,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             OnPropertyChanged(nameof(SelectedProfileDeviceCountText));
         }
-        SaveSettingsOnly();
-        if (profile.IsDeployed && profile.Enabled && Directory.Exists(profile.DirectoryPath))
+
+        // Always persist settings immediately whenever a joystick checkbox changes
+        SaveSettingsOnly(createAutoBackup: false);
+
+        if (profile.Enabled && Directory.Exists(profile.DirectoryPath))
         {
             var res = _deploymentService.SyncDirectory(profile.DirectoryPath, Profiles);
             HasUnsavedChanges = !res.Success;
@@ -420,8 +423,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
         else
         {
-            HasUnsavedChanges = true;
+            HasUnsavedChanges = false;
+            StatusMessage = LocalizationService.Instance.Format("MsgSelectionAppliedLiveFmt", profile.ExeName);
         }
+
+        ProfilesChanged?.Invoke(this, EventArgs.Empty);
         CommandManager.InvalidateRequerySuggested();
     }
 
