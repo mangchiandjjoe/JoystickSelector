@@ -1,6 +1,12 @@
 # JoySelector — Per-Application Joystick Selector
 
-A Windows system tray application that lets you choose **which joysticks are enabled or hidden** for each specific application (`.exe`) using simple checkboxes.
+**JoySelector** is a Windows system tray utility that helps you expose **only the selected joystick devices** to each application when multiple joysticks, throttles, rudder pedals, or controllers are connected to your PC.
+
+## Why JoySelector?
+
+- **Bypass Device Count Limits (e.g., IL-2 8-Joystick Limit)**: Simulators such as **IL-2 Sturmovik** only recognize up to **8 joystick devices**. By hiding unnecessary devices and enabling only the ones you need, you can keep using your preferred flight/racing hardware without hitting the limit.
+- **Stop Unplugging USB Cables or Flipping Hub Switches**: Disable conflicting devices or controllers that send unwanted/noisy inputs in software—no need to physically unplug USB cables or toggle powered USB hub switches every time you switch games.
+- **Different Settings Per Executable (`.exe`)**: Each application executable can have its own independent joystick selection profile, even when multiple executables live in the same folder.
 
 ## Key Features
 
@@ -22,6 +28,16 @@ A Windows system tray application that lets you choose **which joysticks are ena
   - View `<TargetAppDir>\joyorder_debug.log` and `%AppData%\JoyOrder\error.log` directly inside the app with 1-second auto-refresh, copy, clear, open folder, and a one-click **Enable Debug Log & Apply** button.
 - **Window Position Persistence**
   - Remembers the main window's position, size, and maximized state across restarts with multi-monitor safety.
+
+---
+
+## 한국어 소개
+
+**JoySelector**는 Windows 운영체제에 여러 개의 조이스틱이 연결되어 있을 경우, 어플리케이션별로 **선택된 조이스틱 디바이스만 인식**되도록 도와주는 시스템 트레이 소프트웨어입니다.
+
+- **조이스틱 인식 개수 제한 해결 (예: IL-2 8개 제한)**: **IL-2**와 같이 최대 **8개의 조이스틱만 인식**하는 어플리케이션에서 불필요한 조이스틱을 감추고 필요한 조이스틱 디바이스만 활성화하여 원하는 장비를 사용할 수 있게 해줍니다.
+- **USB 분리·허브 스위치 조작 불필요**: 조이스틱 디바이스 간 충돌이 발생하거나 불필요한 입력을 보내는 디바이스를 소프트웨어적으로 비활성화할 수 있어, 매번 USB 케이블을 뽑거나 USB 허브 스위치를 일일이 켜고 끄지 않아도 됩니다.
+- **실행 파일(`.exe`)별 개별 설정**: 선택된 어플리케이션의 실행 파일별로 서로 다른 조이스틱 활성/비활성 설정을 저장하고 자동으로 적용할 수 있습니다(같은 폴더에 여러 `.exe`가 있어도 개별 적용).
 
 ## Running
 
