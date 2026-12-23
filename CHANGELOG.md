@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+
 ### Added
 - Restored joystick reordering (`▲`/`▼` buttons and 0-based `#0`, `#1`, `#2`, ... badges) and native proxy ordering (`DirectInput8` `DIPROP_JOYSTICKID` & `EnumDevices`, `WinMM`, `XInput`).
 - Added `HasCustomOrder` persistence (JSON & YAML): profiles **initially sort alphabetically**, and once reordered with `▲`/`▼`, the **custom order is preserved permanently** across refreshes and restarts.
