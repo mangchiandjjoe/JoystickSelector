@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>JoyOrder</AssemblyName>
+    <RootNamespace>JoyOrder.App</RootNamespace>
+    <ApplicationIcon>Assets\joyorder.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- Embed application multi-resolution icon, locale files, and compiled native proxy DLLs (x64 and x86) directly into the binary -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\joyorder.ico">
+      <LogicalName>JoyOrder.Assets.joyorder.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\Locales\*.json">
+      <LogicalName>JoyOrder.Locales.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\native\dist\x64\*.dll" Condition="Exists('..\..\native\dist\x64\dinput8.dll')">
+      <LogicalName>JoyOrder.Proxies.x64.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\native\dist\x86\*.dll" Condition="Exists('..\..\native\dist\x86\dinput8.dll')">
+      <LogicalName>JoyOrder.Proxies.x86.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- Also copy next to dev build output (not needed in single-file publish since embedded above) -->
+  <ItemGroup>
+    <None Include="..\..\native\dist\x64\*.dll" Condition="Exists('..\..\native\dist\x64\dinput8.dll')">
+      <Link>proxies\x64\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
+    <None Include="..\..\native\dist\x86\*.dll" Condition="Exists('..\..\native\dist\x86\dinput8.dll')">
+      <Link>proxies\x86\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

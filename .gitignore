@@ -1,0 +1,19 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Packaged binaries & backups
+dist/
+native/dist/
+*.bak
+*.log
+joyorder_debug.log
+
+# OS & editor files
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
