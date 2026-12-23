@@ -49,6 +49,7 @@ public static class SettingsYamlCodec
             sb.AppendLine($"    enableXInput: {(p.EnableXInput ? "true" : "false")}");
             sb.AppendLine($"    hideUnlisted: {(p.HideUnlisted ? "true" : "false")}");
             sb.AppendLine($"    enableDebugLog: {(p.EnableDebugLog ? "true" : "false")}");
+            sb.AppendLine($"    hasCustomOrder: {(p.HasCustomOrder ? "true" : "false")}");
             sb.AppendLine($"    architecture: {Quote(p.Architecture.ToString())}");
             sb.AppendLine($"    lastAppliedUtc: {Quote(p.LastAppliedUtc?.ToString("O", CultureInfo.InvariantCulture) ?? string.Empty)}");
 
@@ -224,6 +225,7 @@ public static class SettingsYamlCodec
             case "enableXInput": p.EnableXInput = ParseBool(val, true); break;
             case "hideUnlisted": p.HideUnlisted = ParseBool(val, true); break;
             case "enableDebugLog": p.EnableDebugLog = ParseBool(val, false); break;
+            case "hasCustomOrder": p.HasCustomOrder = ParseBool(val, false); break;
             case "architecture":
                 if (Enum.TryParse<BinaryArchitecture>(Unquote(val), ignoreCase: true, out var arch))
                     p.Architecture = arch;

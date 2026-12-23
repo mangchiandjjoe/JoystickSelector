@@ -119,12 +119,20 @@ try
     vm.SelectedProfile.Devices.Add(devA);
     vm.SelectedProfile.Devices.Add(devB);
     vm.SelectedProfile.Devices.Add(devC);
+    vm.SelectedProfile.RefreshDisplayOrders();
     vm.SelectedProfile.EnableDebugLog = true;
 
-    // Verify checkbox enable/disable badges (Active / Hidden) with no ordering controls
-    Assert(vm.SelectedProfile.Devices[0].Name == "Stick Alpha" && vm.SelectedProfile.Devices[0].StatusBadgeText == "Active", "Stick Alpha badge is Active");
+    // Verify initial badges (#0, #1, Hidden)
+    Assert(vm.SelectedProfile.Devices[0].Name == "Stick Alpha" && vm.SelectedProfile.Devices[0].StatusBadgeText == "#0", "Stick Alpha badge is #0");
     Assert(vm.SelectedProfile.Devices[1].Name == "Throttle Beta" && vm.SelectedProfile.Devices[1].StatusBadgeText == "Hidden", "Unchecked Throttle Beta badge is Hidden (English default)");
-    Assert(vm.SelectedProfile.Devices[2].Name == "Pedals Gamma" && vm.SelectedProfile.Devices[2].StatusBadgeText == "Active", "Pedals Gamma badge is Active");
+    Assert(vm.SelectedProfile.Devices[2].Name == "Pedals Gamma" && vm.SelectedProfile.Devices[2].StatusBadgeText == "#1", "Pedals Gamma badge is #1");
+
+    // Reorder Pedals Gamma up twice -> becomes #0 (custom order: Gamma, Alpha, Beta[Hidden])
+    vm.MoveDeviceUp(devC);
+    vm.MoveDeviceUp(devC);
+    Assert(vm.SelectedProfile.HasCustomOrder, "MoveDeviceUp sets HasCustomOrder = true");
+    Assert(vm.SelectedProfile.Devices[0].Name == "Pedals Gamma" && vm.SelectedProfile.Devices[0].StatusBadgeText == "#0", "Pedals Gamma moved to #0");
+    Assert(vm.SelectedProfile.Devices[1].Name == "Stick Alpha" && vm.SelectedProfile.Devices[1].StatusBadgeText == "#1", "Stick Alpha shifted to #1");
 
     // Save & Apply (deploys x64 DLLs + joyorder.ini)
     vm.SaveAndApplySelectedProfile();
@@ -135,8 +143,8 @@ try
     string iniContent = File.ReadAllText(Path.Combine(x64TargetDir, "joyorder.ini"));
     Assert(iniContent.Contains("[profile:joy_probe.exe]"), "joyorder.ini contains [profile:joy_probe.exe]");
     Assert(iniContent.Contains("device_count=2"), "joyorder.ini only includes 2 checked devices");
-    Assert(iniContent.Contains("Stick Alpha"), "joyorder.ini includes Stick Alpha");
-    Assert(iniContent.Contains("Pedals Gamma"), "joyorder.ini includes Pedals Gamma");
+    Assert(iniContent.Contains("device.0.name=Pedals Gamma"), "joyorder.ini device.0 is Pedals Gamma");
+    Assert(iniContent.Contains("device.1.name=Stick Alpha"), "joyorder.ini device.1 is Stick Alpha");
     Assert(!iniContent.Contains("Throttle Beta"), "joyorder.ini excludes unchecked Throttle Beta");
 
     // 3. Reload settings in a brand-new ViewModel instance (simulating app restart!)
@@ -144,11 +152,12 @@ try
     vmReloaded.LoadAndInitialize();
     Assert(vmReloaded.Profiles.Count == 1, "Reloaded 1 saved profile automatically on startup");
     Assert(vmReloaded.SelectedProfile?.ExeName == "joy_probe.exe", "Last selected profile restored automatically");
-    Assert(vmReloaded.SelectedProfile!.Devices.Count >= 3, "Saved devices restored");
-    // Devices are sorted alphabetically: Pedals Gamma, Stick Alpha, Throttle Beta
-    Assert(vmReloaded.SelectedProfile.Devices[0].Name == "Pedals Gamma" && vmReloaded.SelectedProfile.Devices[0].IsSelected, "Sorted device #1 (Pedals Gamma) enabled state preserved on restart");
-    Assert(vmReloaded.SelectedProfile.Devices[1].Name == "Stick Alpha" && vmReloaded.SelectedProfile.Devices[1].IsSelected, "Sorted device #2 (Stick Alpha) enabled state preserved on restart");
-    Assert(vmReloaded.SelectedProfile.Devices[2].Name == "Throttle Beta" && !vmReloaded.SelectedProfile.Devices[2].IsSelected, "Sorted device #3 (Throttle Beta) disabled state preserved on restart");
+    Assert(vmReloaded.SelectedProfile!.HasCustomOrder, "HasCustomOrder persisted across restart");
+    Assert(vmReloaded.SelectedProfile.Devices.Count >= 3, "Saved devices restored");
+    // Custom order preserved (NOT re-sorted alphabetically!)
+    Assert(vmReloaded.SelectedProfile.Devices[0].Name == "Pedals Gamma" && vmReloaded.SelectedProfile.Devices[0].IsSelected, "Custom order #0 (Pedals Gamma) preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[1].Name == "Stick Alpha" && vmReloaded.SelectedProfile.Devices[1].IsSelected, "Custom order #1 (Stick Alpha) preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[2].Name == "Throttle Beta" && !vmReloaded.SelectedProfile.Devices[2].IsSelected, "Custom order Hidden (Throttle Beta) preserved on restart");
 
     // 4. Execute REAL x64 joy_probe.exe with deployed proxy DLLs!
     string x64Output = RunProcess(targetX64Exe, x64TargetDir);

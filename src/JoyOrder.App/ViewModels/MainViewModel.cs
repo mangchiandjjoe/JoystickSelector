@@ -140,6 +140,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand AddBinaryCommand { get; }
     public ICommand RemoveProfileCommand { get; }
     public ICommand RefreshDevicesCommand { get; }
+    public ICommand MoveUpCommand { get; }
+    public ICommand MoveDownCommand { get; }
     public ICommand SelectAllDevicesCommand { get; }
     public ICommand UnselectAllDevicesCommand { get; }
     public ICommand RemoveDisconnectedDevicesCommand { get; }
@@ -173,6 +175,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         AddBinaryCommand = new RelayCommand(BrowseAndAddBinary);
         RemoveProfileCommand = new RelayCommand(RemoveSelectedProfile, () => SelectedProfile != null);
         RefreshDevicesCommand = new RelayCommand(() => RefreshConnectedDevices(showStatus: true));
+        MoveUpCommand = new RelayCommand(MoveDeviceUp, CanMoveDeviceUp);
+        MoveDownCommand = new RelayCommand(MoveDeviceDown, CanMoveDeviceDown);
         SelectAllDevicesCommand = new RelayCommand(() => SetAllDevicesSelected(true), () => SelectedProfile != null && SelectedProfile.Devices.Count > 0);
         UnselectAllDevicesCommand = new RelayCommand(() => SetAllDevicesSelected(false), () => SelectedProfile != null && SelectedProfile.Devices.Count > 0);
         RemoveDisconnectedDevicesCommand = new RelayCommand(RemoveDisconnectedDevices, () => SelectedProfile != null && SelectedProfile.Devices.Any(d => !d.IsConnected));
@@ -436,6 +440,52 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public void MoveDeviceUp(object? param)
+    {
+        if (SelectedProfile == null) return;
+        var item = param as JoystickDeviceEntry ?? SelectedDevice;
+        if (item == null) return;
+
+        int idx = SelectedProfile.Devices.IndexOf(item);
+        if (idx <= 0) return;
+
+        SelectedProfile.Devices.Move(idx, idx - 1);
+        SelectedProfile.HasCustomOrder = true;
+        SelectedDevice = item;
+        OnDeviceSelectionChanged(SelectedProfile);
+    }
+
+    public void MoveDeviceDown(object? param)
+    {
+        if (SelectedProfile == null) return;
+        var item = param as JoystickDeviceEntry ?? SelectedDevice;
+        if (item == null) return;
+
+        int idx = SelectedProfile.Devices.IndexOf(item);
+        if (idx < 0 || idx >= SelectedProfile.Devices.Count - 1) return;
+
+        SelectedProfile.Devices.Move(idx, idx + 1);
+        SelectedProfile.HasCustomOrder = true;
+        SelectedDevice = item;
+        OnDeviceSelectionChanged(SelectedProfile);
+    }
+
+    private bool CanMoveDeviceUp(object? param)
+    {
+        if (SelectedProfile == null) return false;
+        var item = param as JoystickDeviceEntry ?? SelectedDevice;
+        return item != null && SelectedProfile.Devices.IndexOf(item) > 0;
+    }
+
+    private bool CanMoveDeviceDown(object? param)
+    {
+        if (SelectedProfile == null) return false;
+        var item = param as JoystickDeviceEntry ?? SelectedDevice;
+        if (item == null) return false;
+        int idx = SelectedProfile.Devices.IndexOf(item);
+        return idx >= 0 && idx < SelectedProfile.Devices.Count - 1;
+    }
+
     private void OnDeviceSelectionChanged(AppProfile profile)
     {
         profile.RefreshDisplayOrders();
@@ -693,7 +743,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
         }
 
-        SortDevicesAlphabetically(profile);
+        if (!profile.HasCustomOrder)
+        {
+            SortDevicesAlphabetically(profile);
+        }
         profile.RefreshDisplayOrders();
     }
 

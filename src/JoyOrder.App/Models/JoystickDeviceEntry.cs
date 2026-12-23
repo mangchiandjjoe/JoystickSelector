@@ -87,8 +87,8 @@ public sealed class JoystickDeviceEntry : INotifyPropertyChanged
     }
 
     [JsonIgnore]
-    public string StatusBadgeText => IsSelected
-        ? LocalizationService.Instance["BadgeActive"]
+    public string StatusBadgeText => IsSelected && DisplayOrder >= 0
+        ? $"#{DisplayOrder}"
         : LocalizationService.Instance["BadgeHidden"];
 
     [JsonIgnore]

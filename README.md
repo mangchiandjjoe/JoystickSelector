@@ -39,8 +39,12 @@
 1. **Run JoySelector**: Launch `dist\JoySelector.exe` (no installation or .NET runtime required). Pass `--minimized` to start directly in the system tray.
 2. **Add a Target Application (`.exe`)**: Click **`+ Add`** in the left sidebar or **drag & drop** the application's `.exe` file onto the window.
    - JoySelector automatically detects whether the binary is `x64` or `x86` (32-bit).
-3. **Select Joysticks**: On the right panel (sorted alphabetically), **check** the joysticks you want the application to see and **uncheck** the ones you want to hide.
-   - Selections are **saved and applied automatically** on every toggle.
+3. **Select & Order Joysticks**:
+   - On the right panel, devices are **initially sorted alphabetically**.
+   - **Check** the joysticks you want the application to see and **uncheck** the ones you want to hide.
+   - Use **`▲` / `▼`** to reorder devices. **Once you change the order, your custom order is permanently saved and preserved** (it will not revert to alphabetical order on reload or refresh).
+   - Enabled devices are assigned 0-based numbers from top to bottom (**`#0`**, **`#1`**, **`#2`**, ...) and exposed to the target application in that exact order (DirectInput `DIPROP_JOYSTICKID`, WinMM slot, and XInput slot).
+   - Selections and order changes are **saved and applied automatically** on every toggle/move.
    - If the target app is inside a protected folder (e.g., `C:\Program Files\...`), click **`Save & Apply`** and approve the **Restart as Administrator** prompt to write the proxy files.
 4. **Launch Normally**: Start the target application as usual (Steam, EA App, shortcut, etc.) or click **`▶ Launch App`**. The saved joystick selection is automatically applied to that specific `.exe`.
    - Status shows **`Active`** when applied, **`Needs Save`** if proxy files have not been written yet (e.g., missing folder write permission), and **`Disabled`** when turned off.
@@ -68,8 +72,12 @@
 1. **JoySelector 실행**: `dist\JoySelector.exe`를 실행합니다(별도 설치나 .NET 런타임 불필요). `--minimized` 옵션을 주면 시작 시 바로 시스템 트레이로 들어갑니다.
 2. **대상 어플리케이션(`.exe`) 추가**: 좌측 상단의 **`+ Add`** 버튼을 누르거나 실행 파일(`.exe`)을 창으로 **드래그 앤 드롭**합니다.
    - 64비트(`x64`) / 32비트(`x86`) 아키텍처가 자동으로 판별됩니다.
-3. **조이스틱 선택(활성/비활성)**: 오른쪽 목록(사전순 정렬)에서 해당 앱이 인식할 조이스틱은 **체크(`Active`)**, 숨길 조이스틱은 **체크 해제(`Hidden`)**합니다.
-   - 체크박스를 변경할 때마다 설정이 **자동 저장·적용**됩니다.
+3. **조이스틱 선택 및 순서 지정**:
+   - 오른쪽 목록은 **최초에는 이름순(사전순)**으로 정렬됩니다.
+   - 해당 앱이 인식할 조이스틱은 **체크**, 숨길 조이스틱은 **체크 해제(`Hidden`)**합니다.
+   - **`▲` / `▼`** 버튼으로 순서를 조정할 수 있으며, **한 번 순서를 변경하면 변경된 순서가 그대로 유지·저장**됩니다(재시작하거나 새로고침해도 사전순으로 되돌아가지 않습니다).
+   - 체크된 장치는 위에서 아래로 **`#0`**, **`#1`**, **`#2`** ... 순서로 번호가 부여되어 DirectInput(`DIPROP_JOYSTICKID`), WinMM, XInput 모두 지정한 순서대로 인식됩니다.
+   - 체크박스와 순서 변경은 **변경할 때마다 자동 저장·적용**됩니다.
    - `C:\Program Files\...`처럼 쓰기 권한이 제한된 폴더의 앱은 **`Save & Apply`**를 누른 뒤 **관리자 권한으로 다시 시작** 안내에서 **예(Yes)**를 선택하면 바로 **`Active`**로 적용됩니다.
 4. **어플리케이션 실행**: Steam, EA App, 바로가기 등 평소대로 대상 앱을 실행하거나 **`▶ Launch App`** 버튼을 누르면 해당 `.exe` 전용 조이스틱 설정이 자동으로 적용됩니다.
    - 목록 상태: **`Active`**(정상 적용됨) / **`Needs Save`**(대상 폴더에 아직 미적용 또는 권한 부족) / **`Disabled`**(비활성화됨)

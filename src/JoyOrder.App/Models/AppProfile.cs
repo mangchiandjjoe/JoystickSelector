@@ -23,6 +23,7 @@ public sealed class AppProfile : INotifyPropertyChanged
     private bool _enableXInput = true;
     private bool _hideUnlisted = true;
     private bool _enableDebugLog = false;
+    private bool _hasCustomOrder = false;
     private BinaryArchitecture _architecture = BinaryArchitecture.Unknown;
     private bool _isDeployed;
     private DateTime? _lastAppliedUtc;
@@ -83,6 +84,12 @@ public sealed class AppProfile : INotifyPropertyChanged
     {
         get => _enableDebugLog;
         set => SetField(ref _enableDebugLog, value);
+    }
+
+    public bool HasCustomOrder
+    {
+        get => _hasCustomOrder;
+        set => SetField(ref _hasCustomOrder, value);
     }
 
     public BinaryArchitecture Architecture

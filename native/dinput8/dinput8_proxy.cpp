@@ -222,10 +222,22 @@ std::vector<EntryT> FilterAndOrderControllers(const std::vector<EntryT>& allEntr
 
     std::vector<EntryT> result = std::move(nonControllers);
 
-    // Emit enabled controllers in natural system order (or all if hideUnlisted is false)
-    for (size_t d = 0; d < devCount; ++d) {
-        if (devToSlot[d] >= 0 || !g_config.hideUnlisted) {
-            result.push_back(controllers[d]);
+    // Emit matched controllers in exact configured order (0, 1, 2, ...)
+    for (size_t s = 0; s < cfgCount; ++s) {
+        for (size_t d = 0; d < devCount; ++d) {
+            if (devToSlot[d] == static_cast<int>(s)) {
+                result.push_back(controllers[d]);
+                break;
+            }
+        }
+    }
+
+    // If hideUnlisted is false, append remaining controllers afterwards
+    if (!g_config.hideUnlisted) {
+        for (size_t d = 0; d < devCount; ++d) {
+            if (devToSlot[d] < 0) {
+                result.push_back(controllers[d]);
+            }
         }
     }
 

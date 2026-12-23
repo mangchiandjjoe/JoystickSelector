@@ -162,13 +162,21 @@ void RebuildWinmmMapLocked() {
         }
     }
 
-    // Emit enabled physical joysticks in natural physical order
-    for (size_t p = 0; p < physCount; ++p) {
-        if (physUsed[p] || !g_config.hideUnlisted) {
-            const auto& ph = physList[p];
+    // Emit matched physical joysticks in exact configured order (0, 1, 2, ...)
+    for (size_t s = 0; s < cfgCount; ++s) {
+        if (slotToPhysIdx[s] >= 0) {
+            const auto& ph = physList[static_cast<size_t>(slotToPhysIdx[s])];
             joyorder::LogDebug(g_config, "winmm", "  logical #%zu -> physical #%u (MID=%04X PID=%04X conn=%d)",
                                g_logicalToPhysical.size(), ph.id, ph.mid, ph.pid, ph.connected ? 1 : 0);
             g_logicalToPhysical.push_back(ph.id);
+        }
+    }
+
+    if (!g_config.hideUnlisted) {
+        for (size_t p = 0; p < physCount; ++p) {
+            if (!physUsed[p]) {
+                g_logicalToPhysical.push_back(physList[p].id);
+            }
         }
     }
 
