@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - Added **Simplified Chinese (`zh-CN` / 简体中文)** localization and `Microsoft YaHei` UI font fallback.
 
+### Changed
+- Sorted the right-hand joystick device list alphabetically by name (case-insensitive, with stable key tie-breaker).
+
 ### Documentation
 - Explicitly stated that **JoySelector** is **Windows only** (Windows 10/11 x64 host; supports x64 and x86 target apps).
 - Added real-world usage scenarios (e.g., IL-2 8-joystick limit, avoiding physical USB unplugging/hub switching, per-executable profiles, automatic detection on launch).

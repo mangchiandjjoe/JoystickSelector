@@ -645,7 +645,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
         }
 
+        SortDevicesAlphabetically(profile);
         profile.RefreshDisplayOrders();
+    }
+
+    private static void SortDevicesAlphabetically(AppProfile profile)
+    {
+        var sorted = profile.Devices
+            .OrderBy(d => d.Name ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(d => d.StableKey(), StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        for (int targetIdx = 0; targetIdx < sorted.Count; targetIdx++)
+        {
+            int currentIdx = profile.Devices.IndexOf(sorted[targetIdx]);
+            if (currentIdx != targetIdx && currentIdx >= 0)
+            {
+                profile.Devices.Move(currentIdx, targetIdx);
+            }
+        }
     }
 
     private void AttachDeviceHandlers(AppProfile profile)

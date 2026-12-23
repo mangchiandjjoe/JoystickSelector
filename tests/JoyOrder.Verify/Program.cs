@@ -145,9 +145,10 @@ try
     Assert(vmReloaded.Profiles.Count == 1, "Reloaded 1 saved profile automatically on startup");
     Assert(vmReloaded.SelectedProfile?.ExeName == "joy_probe.exe", "Last selected profile restored automatically");
     Assert(vmReloaded.SelectedProfile!.Devices.Count >= 3, "Saved devices restored");
-    Assert(vmReloaded.SelectedProfile.Devices[0].Name == "Stick Alpha" && vmReloaded.SelectedProfile.Devices[0].IsSelected, "Saved Stick Alpha enabled state preserved on restart");
-    Assert(vmReloaded.SelectedProfile.Devices[1].Name == "Throttle Beta" && !vmReloaded.SelectedProfile.Devices[1].IsSelected, "Saved Throttle Beta disabled state preserved on restart");
-    Assert(vmReloaded.SelectedProfile.Devices[2].Name == "Pedals Gamma" && vmReloaded.SelectedProfile.Devices[2].IsSelected, "Saved Pedals Gamma enabled state preserved on restart");
+    // Devices are sorted alphabetically: Pedals Gamma, Stick Alpha, Throttle Beta
+    Assert(vmReloaded.SelectedProfile.Devices[0].Name == "Pedals Gamma" && vmReloaded.SelectedProfile.Devices[0].IsSelected, "Sorted device #1 (Pedals Gamma) enabled state preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[1].Name == "Stick Alpha" && vmReloaded.SelectedProfile.Devices[1].IsSelected, "Sorted device #2 (Stick Alpha) enabled state preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[2].Name == "Throttle Beta" && !vmReloaded.SelectedProfile.Devices[2].IsSelected, "Sorted device #3 (Throttle Beta) disabled state preserved on restart");
 
     // 4. Execute REAL x64 joy_probe.exe with deployed proxy DLLs!
     string x64Output = RunProcess(targetX64Exe, x64TargetDir);
@@ -211,10 +212,10 @@ try
 
     var restoredYaml = store.ImportBackup(yamlBackupPath);
     Assert(restoredYaml.Profiles.Count == 2 && restoredYaml.Profiles[0].ExePath == targetX64Exe, "YAML backup round-trip preserved Windows path & profiles");
-    Assert(restoredYaml.Profiles[0].Devices[0].Name == "Stick Alpha" && restoredYaml.Profiles[0].Devices[0].InstanceGuid == "{11111111-1111-1111-1111-111111111111}", "YAML backup preserved devices & GUIDs");
+    Assert(restoredYaml.Profiles[0].Devices[0].Name == "Pedals Gamma" && restoredYaml.Profiles[0].Devices[0].InstanceGuid == "{33333333-3333-3333-3333-333333333333}", "YAML backup preserved devices & GUIDs");
 
     var restoredJson = store.ImportBackup(jsonBackupPath);
-    Assert(restoredJson.Profiles.Count == 2 && restoredJson.Profiles[0].Devices[0].Name == "Stick Alpha", "JSON backup round-trip preserved profiles & devices");
+    Assert(restoredJson.Profiles.Count == 2 && restoredJson.Profiles[0].Devices[0].Name == "Pedals Gamma", "JSON backup round-trip preserved profiles & devices");
     Assert(restoredJson.MainWindowBounds != null && restoredJson.MainWindowBounds.Left == 142.5 && restoredJson.MainWindowBounds.IsMaximized, "JSON backup preserved MainWindowBounds");
 
     Console.WriteLine("\n=== ALL VERIFICATION TESTS PASSED ===");
