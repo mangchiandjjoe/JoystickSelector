@@ -12,8 +12,8 @@ namespace JoyOrder.App;
 
 public partial class App : System.Windows.Application
 {
-    private const string SingleInstanceMutexName = @"Local\JoyOrder_SingleInstance_Mutex_v1";
-    private const string WakeEventName = @"Local\JoyOrder_ShowWindow_Event_v1";
+    private const string SingleInstanceMutexName = @"Local\JoySelector_SingleInstance_Mutex_v1";
+    private const string WakeEventName = @"Local\JoySelector_ShowWindow_Event_v1";
 
     private Mutex? _singleInstanceMutex;
     private EventWaitHandle? _wakeEvent;
@@ -50,7 +50,7 @@ public partial class App : System.Windows.Application
         }
         catch (Exception ex)
         {
-            ReportFatalError("JoyOrder Startup Error", ex);
+            ReportFatalError("JoySelector Startup Error", ex);
             Shutdown(1);
         }
     }
@@ -355,7 +355,7 @@ public partial class App : System.Windows.Application
         {
             System.Windows.MessageBox.Show(
                 $"{title}\n\n{ex.Message}",
-                "JoyOrder Error",
+                "JoySelector Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }

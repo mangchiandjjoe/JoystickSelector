@@ -55,7 +55,7 @@ try
 
     // 0. Test LocalizationService defaults to English and supports live ko/ja switching
     Assert(LocalizationService.Instance.CurrentLanguage == "en", "Default language is English (en)");
-    Assert(LocalizationService.Instance["AppTitle"].Contains("Per-Application Joystick Order Manager"), "English AppTitle loaded");
+    Assert(LocalizationService.Instance["AppTitle"].Contains("Per-Application Joystick Selector"), "English AppTitle loaded");
     LocalizationService.Instance.SetLanguage("ko");
     Assert(LocalizationService.Instance["BadgeHidden"] == "숨김", "Korean localization loaded live");
     LocalizationService.Instance.SetLanguage("ja");
@@ -119,13 +119,10 @@ try
     vm.SelectedProfile.Devices.Add(devC);
     vm.SelectedProfile.EnableDebugLog = true;
 
-    // Move Pedals Gamma up twice -> becomes #0 (order: Gamma=#0, Alpha=#1, Beta[unchecked]=숨김)
-    vm.MoveDeviceUp(devC);
-    vm.MoveDeviceUp(devC);
-    Assert(vm.SelectedProfile.Devices[0].Name == "Pedals Gamma", "MoveDeviceUp moved Pedals Gamma to index 0");
-    Assert(vm.SelectedProfile.Devices[0].OrderBadgeText == "#0", "Pedals Gamma badge is #0");
-    Assert(vm.SelectedProfile.Devices[1].Name == "Stick Alpha" && vm.SelectedProfile.Devices[1].OrderBadgeText == "#1", "Stick Alpha badge is #1");
-    Assert(vm.SelectedProfile.Devices[2].Name == "Throttle Beta" && vm.SelectedProfile.Devices[2].OrderBadgeText == "Hidden", "Unchecked Throttle Beta badge is Hidden (English default)");
+    // Verify checkbox enable/disable badges (Active / Hidden) with no ordering controls
+    Assert(vm.SelectedProfile.Devices[0].Name == "Stick Alpha" && vm.SelectedProfile.Devices[0].StatusBadgeText == "Active", "Stick Alpha badge is Active");
+    Assert(vm.SelectedProfile.Devices[1].Name == "Throttle Beta" && vm.SelectedProfile.Devices[1].StatusBadgeText == "Hidden", "Unchecked Throttle Beta badge is Hidden (English default)");
+    Assert(vm.SelectedProfile.Devices[2].Name == "Pedals Gamma" && vm.SelectedProfile.Devices[2].StatusBadgeText == "Active", "Pedals Gamma badge is Active");
 
     // Save & Apply (deploys x64 DLLs + joyorder.ini)
     vm.SaveAndApplySelectedProfile();
@@ -136,8 +133,8 @@ try
     string iniContent = File.ReadAllText(Path.Combine(x64TargetDir, "joyorder.ini"));
     Assert(iniContent.Contains("[profile:joy_probe.exe]"), "joyorder.ini contains [profile:joy_probe.exe]");
     Assert(iniContent.Contains("device_count=2"), "joyorder.ini only includes 2 checked devices");
-    Assert(iniContent.Contains("device.0.name=Pedals Gamma"), "joyorder.ini device.0 is Pedals Gamma");
-    Assert(iniContent.Contains("device.1.name=Stick Alpha"), "joyorder.ini device.1 is Stick Alpha");
+    Assert(iniContent.Contains("Stick Alpha"), "joyorder.ini includes Stick Alpha");
+    Assert(iniContent.Contains("Pedals Gamma"), "joyorder.ini includes Pedals Gamma");
     Assert(!iniContent.Contains("Throttle Beta"), "joyorder.ini excludes unchecked Throttle Beta");
 
     // 3. Reload settings in a brand-new ViewModel instance (simulating app restart!)
@@ -146,9 +143,9 @@ try
     Assert(vmReloaded.Profiles.Count == 1, "Reloaded 1 saved profile automatically on startup");
     Assert(vmReloaded.SelectedProfile?.ExeName == "joy_probe.exe", "Last selected profile restored automatically");
     Assert(vmReloaded.SelectedProfile!.Devices.Count >= 3, "Saved devices restored");
-    Assert(vmReloaded.SelectedProfile.Devices[0].Name == "Pedals Gamma" && vmReloaded.SelectedProfile.Devices[0].IsSelected, "Saved order #1 preserved on restart");
-    Assert(vmReloaded.SelectedProfile.Devices[1].Name == "Stick Alpha" && vmReloaded.SelectedProfile.Devices[1].IsSelected, "Saved order #2 preserved on restart");
-    Assert(vmReloaded.SelectedProfile.Devices[2].Name == "Throttle Beta" && !vmReloaded.SelectedProfile.Devices[2].IsSelected, "Saved unchecked state preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[0].Name == "Stick Alpha" && vmReloaded.SelectedProfile.Devices[0].IsSelected, "Saved Stick Alpha enabled state preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[1].Name == "Throttle Beta" && !vmReloaded.SelectedProfile.Devices[1].IsSelected, "Saved Throttle Beta disabled state preserved on restart");
+    Assert(vmReloaded.SelectedProfile.Devices[2].Name == "Pedals Gamma" && vmReloaded.SelectedProfile.Devices[2].IsSelected, "Saved Pedals Gamma enabled state preserved on restart");
 
     // 4. Execute REAL x64 joy_probe.exe with deployed proxy DLLs!
     string x64Output = RunProcess(targetX64Exe, x64TargetDir);
@@ -212,10 +209,10 @@ try
 
     var restoredYaml = store.ImportBackup(yamlBackupPath);
     Assert(restoredYaml.Profiles.Count == 2 && restoredYaml.Profiles[0].ExePath == targetX64Exe, "YAML backup round-trip preserved Windows path & profiles");
-    Assert(restoredYaml.Profiles[0].Devices[0].Name == "Pedals Gamma" && restoredYaml.Profiles[0].Devices[0].InstanceGuid == "{33333333-3333-3333-3333-333333333333}", "YAML backup preserved device order & GUIDs");
+    Assert(restoredYaml.Profiles[0].Devices[0].Name == "Stick Alpha" && restoredYaml.Profiles[0].Devices[0].InstanceGuid == "{11111111-1111-1111-1111-111111111111}", "YAML backup preserved devices & GUIDs");
 
     var restoredJson = store.ImportBackup(jsonBackupPath);
-    Assert(restoredJson.Profiles.Count == 2 && restoredJson.Profiles[0].Devices[0].Name == "Pedals Gamma", "JSON backup round-trip preserved profiles & device order");
+    Assert(restoredJson.Profiles.Count == 2 && restoredJson.Profiles[0].Devices[0].Name == "Stick Alpha", "JSON backup round-trip preserved profiles & devices");
     Assert(restoredJson.MainWindowBounds != null && restoredJson.MainWindowBounds.Left == 142.5 && restoredJson.MainWindowBounds.IsMaximized, "JSON backup preserved MainWindowBounds");
 
     Console.WriteLine("\n=== ALL VERIFICATION TESTS PASSED ===");

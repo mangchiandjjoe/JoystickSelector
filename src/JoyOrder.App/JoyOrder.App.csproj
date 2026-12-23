@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>JoyOrder</AssemblyName>
+    <AssemblyName>JoySelector</AssemblyName>
     <RootNamespace>JoyOrder.App</RootNamespace>
     <ApplicationIcon>Assets\joyorder.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

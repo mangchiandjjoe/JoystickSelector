@@ -55,7 +55,7 @@ public sealed class JoystickDeviceEntry : INotifyPropertyChanged
         {
             if (SetField(ref _isSelected, value))
             {
-                OnPropertyChanged(nameof(OrderBadgeText));
+                OnPropertyChanged(nameof(StatusBadgeText));
             }
         }
     }
@@ -81,13 +81,15 @@ public sealed class JoystickDeviceEntry : INotifyPropertyChanged
         {
             if (SetField(ref _displayOrder, value))
             {
-                OnPropertyChanged(nameof(OrderBadgeText));
+                OnPropertyChanged(nameof(StatusBadgeText));
             }
         }
     }
 
     [JsonIgnore]
-    public string OrderBadgeText => IsSelected && DisplayOrder >= 0 ? $"#{DisplayOrder}" : LocalizationService.Instance["BadgeHidden"];
+    public string StatusBadgeText => IsSelected
+        ? LocalizationService.Instance["BadgeActive"]
+        : LocalizationService.Instance["BadgeHidden"];
 
     [JsonIgnore]
     public string ConnectionStatusText => IsConnected
@@ -114,7 +116,7 @@ public sealed class JoystickDeviceEntry : INotifyPropertyChanged
 
     public void NotifyLocalizedPropertiesChanged()
     {
-        OnPropertyChanged(nameof(OrderBadgeText));
+        OnPropertyChanged(nameof(StatusBadgeText));
         OnPropertyChanged(nameof(ConnectionStatusText));
         OnPropertyChanged(nameof(VidPidText));
         OnPropertyChanged(nameof(ApiBadgesText));

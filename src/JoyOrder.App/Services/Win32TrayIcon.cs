@@ -49,7 +49,7 @@ public sealed class Win32TrayIcon : IDisposable
         _tooltip = Truncate(tooltip, 127);
 
         // Must be a top-level (Parent = IntPtr.Zero), NOT HWND_MESSAGE, to receive TaskbarCreated broadcasts
-        var parameters = new HwndSourceParameters("JoyOrderTrayHost")
+        var parameters = new HwndSourceParameters("JoySelectorTrayHost")
         {
             Width = 0,
             Height = 0,
