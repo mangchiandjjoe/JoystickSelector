@@ -116,3 +116,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history. Every binary rele
 - **[mingw-w64](https://github.com/mingw-w64/mingw-w64)** (ZPL-2.1 / Public Domain) — Windows API, DirectInput8, WinMM, and XInput headers bundled with LLVM-MinGW.
 - **[Keep a Changelog](https://github.com/olivierlacan/keep-a-changelog)** (MIT License) — Changelog format used in [`CHANGELOG.md`](CHANGELOG.md).
 - **[Semantic Versioning](https://github.com/semver/semver)** (CC-BY-3.0) — Versioning scheme used for releases.
+
+## Code Signing Policy & License
+
+- **Code Signing**: Free open-source code signing setup for [SignPath Foundation](https://signpath.org/) — see [CODE_SIGNING.md](CODE_SIGNING.md).
+- **License**: [MIT License](LICENSE).

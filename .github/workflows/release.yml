@@ -1,0 +1,116 @@
+name: Build and Release (SignPath)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Native Proxies & JoystickSelector.exe
+    runs-on: windows-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install LLVM-MinGW (UCRT x86_64)
+        shell: pwsh
+        run: |
+          $url = "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip"
+          $zip = Join-Path $env:RUNNER_TEMP "llvm-mingw.zip"
+          $out = Join-Path $env:RUNNER_TEMP "llvm-mingw"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath $out -Force
+          $binDir = Join-Path (Get-ChildItem $out -Directory | Select-Object -First 1).FullName "bin"
+          "MINGW_BIN=$binDir" >> $env:GITHUB_ENV
+
+      - name: Build x64 and x86 native proxy DLLs
+        shell: pwsh
+        run: ./native/build.ps1 -MingwBin "$env:MINGW_BIN"
+
+      - name: Publish standalone single-file JoystickSelector.exe
+        shell: pwsh
+        run: |
+          dotnet publish src/JoyOrder.App/JoyOrder.App.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None -p:DebugSymbols=false `
+            -o dist --nologo
+
+      - name: Upload unsigned build artifact
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: joystickselector-unsigned
+          path: dist/JoystickSelector.exe
+          if-no-files-found: error
+
+  sign:
+    name: Sign via SignPath Foundation
+    needs: build
+    if: vars.SIGNPATH_ENABLED == 'true'
+    runs-on: windows-latest
+    outputs:
+      signed_artifact: joystickselector-signed
+
+    steps:
+      - name: Submit signing request to SignPath
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'JoystickSelector' }}
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ needs.build.outputs.artifact_id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Upload signed build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: joystickselector-signed
+          path: signed/JoystickSelector.exe
+          if-no-files-found: error
+
+  release:
+    name: Attach Binary to GitHub Release
+    needs: [build, sign]
+    if: startsWith(github.ref, 'refs/tags/v') && always() && needs.build.result == 'success' && (needs.sign.result == 'success' || needs.sign.result == 'skipped')
+    runs-on: windows-latest
+
+    steps:
+      - name: Download signed artifact
+        if: needs.sign.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: joystickselector-signed
+          path: release_assets
+
+      - name: Download unsigned artifact (before SignPath approval)
+        if: needs.sign.result != 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: joystickselector-unsigned
+          path: release_assets
+
+      - name: Upload JoystickSelector.exe to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release upload $tag release_assets/JoystickSelector.exe --clobber
