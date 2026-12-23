@@ -2,6 +2,8 @@
 
 **JoySelector** is a Windows system tray utility that helps you expose **only the selected joystick devices** to each application when multiple joysticks, throttles, rudder pedals, or controllers are connected to your PC.
 
+![JoySelector Screenshot](docs/screenshot.png)
+
 ## Why JoySelector?
 
 - **Bypass Device Count Limits (e.g., IL-2 8-Joystick Limit)**: Simulators such as **IL-2 Sturmovik** only recognize up to **8 joystick devices**. By hiding unnecessary devices and enabling only the ones you need, you can keep using your preferred flight/racing hardware without hitting the limit.
