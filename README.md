@@ -1,6 +1,8 @@
-# JoySelector — Per-Application Joystick Selector
+# JoySelector — Per-Application Joystick Selector (Windows Only)
 
-**JoySelector** is a Windows system tray utility that helps you expose **only the selected joystick devices** to each application when multiple joysticks, throttles, rudder pedals, or controllers are connected to your PC.
+> **Platform:** Windows only (Windows 10 / 11, x64 host; supports both 64-bit and 32-bit target applications).
+
+**JoySelector** is a **Windows-only** system tray utility that helps you expose **only the selected joystick devices** to each application when multiple joysticks, throttles, rudder pedals, or controllers are connected to your PC.
 
 ![JoySelector Screenshot](docs/screenshot.png)
 
@@ -36,7 +38,9 @@
 
 ## 한국어 소개
 
-**JoySelector**는 Windows 운영체제에 여러 개의 조이스틱이 연결되어 있을 경우, 어플리케이션별로 **선택된 조이스틱 디바이스만 인식**되도록 도와주는 시스템 트레이 소프트웨어입니다.
+> **지원 운영체제:** **Windows 전용** (Windows 10 / 11 64비트 환경 · 대상 앱은 64비트 및 32비트 모두 지원)
+
+**JoySelector**는 **Windows 운영체제 전용** 소프트웨어로, 여러 개의 조이스틱이 연결되어 있을 경우 어플리케이션별로 **선택된 조이스틱 디바이스만 인식**되도록 도와주는 시스템 트레이 유틸리티입니다.
 
 - **조이스틱 인식 개수 제한 해결 (예: IL-2 8개 제한)**: **IL-2**와 같이 최대 **8개의 조이스틱만 인식**하는 어플리케이션에서 불필요한 조이스틱을 감추고 필요한 조이스틱 디바이스만 활성화하여 원하는 장비를 사용할 수 있게 해줍니다.
 - **USB 분리·허브 스위치 조작 불필요**: 조이스틱 디바이스 간 충돌이 발생하거나 불필요한 입력을 보내는 디바이스를 소프트웨어적으로 비활성화할 수 있어, 매번 USB 케이블을 뽑거나 USB 허브 스위치를 일일이 켜고 끄지 않아도 됩니다.
