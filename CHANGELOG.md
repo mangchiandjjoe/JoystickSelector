@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Renamed application, standalone executable (`JoystickSelector.exe`), window titles, tray tooltip, startup registry key, and locales (`en`, `ko`, `ja`, `zh-CN`) from **JoySelector** to **JoystickSelector**.
 
 ### Added
+- Added **Open Source Used** section with project links and licenses to `README.md`.
 - Embedded version metadata (`Version`, `AssemblyVersion`, `FileVersion`, `InformationalVersion` = `1.3.0`, `Product`, `Description`) into `JoySelector.exe` PE properties.
 - Display the current version number dynamically in the main window title bar (e.g., `JoySelector v1.3.0 — Application Joystick Selector`).
 

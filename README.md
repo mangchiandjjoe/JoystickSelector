@@ -104,3 +104,15 @@ powershell -ExecutionPolicy Bypass -File .\build-all.ps1
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history. Every binary release on [GitHub Releases](https://github.com/mangchiandjjoe/JoySelector/releases) includes a changelog section.
+
+## Open Source Used
+
+**JoystickSelector** uses zero third-party NuGet packages (its tray host, YAML codec, localization loader, and proxy DLLs are all built in-house). The following open-source projects and standards are used to build and document this project:
+
+- **[.NET Runtime](https://github.com/dotnet/runtime)** (MIT License) — Application runtime and base class libraries (`.NET 10`).
+- **[WPF (Windows Presentation Foundation)](https://github.com/dotnet/wpf)** (MIT License) — Main desktop UI and Debug Log Viewer.
+- **[Windows Forms](https://github.com/dotnet/winforms)** (MIT License) — System tray context menu (`ContextMenuStrip`) and file dialogs.
+- **[LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw)** (ISC License / Apache-2.0 with LLVM Exception) — C++17/assembly toolchain used to build the x64 and x86 native proxy DLLs (`dinput8.dll`, `winmm.dll`, `xinput*.dll`).
+- **[mingw-w64](https://github.com/mingw-w64/mingw-w64)** (ZPL-2.1 / Public Domain) — Windows API, DirectInput8, WinMM, and XInput headers bundled with LLVM-MinGW.
+- **[Keep a Changelog](https://github.com/olivierlacan/keep-a-changelog)** (MIT License) — Changelog format used in [`CHANGELOG.md`](CHANGELOG.md).
+- **[Semantic Versioning](https://github.com/semver/semver)** (CC-BY-3.0) — Versioning scheme used for releases.
