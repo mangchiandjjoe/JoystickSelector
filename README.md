@@ -7,6 +7,7 @@
 - **Bypass Device Count Limits (e.g., IL-2 8-Joystick Limit)**: Simulators such as **IL-2 Sturmovik** only recognize up to **8 joystick devices**. By hiding unnecessary devices and enabling only the ones you need, you can keep using your preferred flight/racing hardware without hitting the limit.
 - **Stop Unplugging USB Cables or Flipping Hub Switches**: Disable conflicting devices or controllers that send unwanted/noisy inputs in software—no need to physically unplug USB cables or toggle powered USB hub switches every time you switch games.
 - **Different Settings Per Executable (`.exe`)**: Each application executable can have its own independent joystick selection profile, even when multiple executables live in the same folder.
+- **Automatic Detection & Application on Launch**: Once you specify a target binary (`.exe`), JoySelector automatically detects when that executable is launched and applies its saved joystick configuration—even if you start the app normally outside JoySelector.
 
 ## Key Features
 
@@ -38,6 +39,7 @@
 - **조이스틱 인식 개수 제한 해결 (예: IL-2 8개 제한)**: **IL-2**와 같이 최대 **8개의 조이스틱만 인식**하는 어플리케이션에서 불필요한 조이스틱을 감추고 필요한 조이스틱 디바이스만 활성화하여 원하는 장비를 사용할 수 있게 해줍니다.
 - **USB 분리·허브 스위치 조작 불필요**: 조이스틱 디바이스 간 충돌이 발생하거나 불필요한 입력을 보내는 디바이스를 소프트웨어적으로 비활성화할 수 있어, 매번 USB 케이블을 뽑거나 USB 허브 스위치를 일일이 켜고 끄지 않아도 됩니다.
 - **실행 파일(`.exe`)별 개별 설정**: 선택된 어플리케이션의 실행 파일별로 서로 다른 조이스틱 활성/비활성 설정을 저장하고 자동으로 적용할 수 있습니다(같은 폴더에 여러 `.exe`가 있어도 개별 적용).
+- **바이너리 실행 자동 인식 및 설정 적용**: 대상 바이너리(`.exe`)를 지정해 두면, 해당 실행 파일이 실행될 때 자동으로 이를 인식하여 저장된 조이스틱 설정을 적용해 줍니다(평소처럼 직접 실행해도 자동 적용).
 
 ## Running
 
