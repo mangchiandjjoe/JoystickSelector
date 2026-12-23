@@ -24,6 +24,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _hasUnsavedChanges;
     private bool _runAtStartup;
     private bool _suppressFormatSave;
+    private bool _suppressEnabledSync;
     private List<JoystickDeviceEntry> _lastConnectedDevices = [];
 
     public ObservableCollection<AppProfile> Profiles { get; } = [];
@@ -144,6 +145,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand RemoveDisconnectedDevicesCommand { get; }
     public ICommand SaveAndApplyCommand { get; }
     public ICommand UndeployProfileCommand { get; }
+    public ICommand ToggleProfileEnabledCommand { get; }
     public ICommand LaunchAppCommand { get; }
     public ICommand OpenFolderCommand { get; }
     public ICommand BackupSettingsCommand { get; }
@@ -176,6 +178,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         RemoveDisconnectedDevicesCommand = new RelayCommand(RemoveDisconnectedDevices, () => SelectedProfile != null && SelectedProfile.Devices.Any(d => !d.IsConnected));
         SaveAndApplyCommand = new RelayCommand(SaveAndApplySelectedProfile, () => SelectedProfile != null);
         UndeployProfileCommand = new RelayCommand(UndeploySelectedProfile, () => SelectedProfile != null);
+        ToggleProfileEnabledCommand = new RelayCommand(() =>
+        {
+            if (SelectedProfile != null)
+            {
+                ToggleProfileEnabled(SelectedProfile);
+            }
+        }, () => SelectedProfile != null);
         LaunchAppCommand = new RelayCommand(LaunchSelectedProfile, () => SelectedProfile != null && SelectedProfile.ExeExists);
         OpenFolderCommand = new RelayCommand(OpenSelectedProfileFolder, () => SelectedProfile != null && Directory.Exists(SelectedProfile.DirectoryPath));
         BackupSettingsCommand = new RelayCommand(ExportBackupDialog);
@@ -268,15 +277,34 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void ToggleProfileEnabled(AppProfile profile)
     {
+        _suppressEnabledSync = true;
+        try
+        {
+            profile.Enabled = !profile.Enabled;
+        }
+        finally
+        {
+            _suppressEnabledSync = false;
+        }
+        ApplyProfileEnabledChange(profile);
+    }
+
+    private void ApplyProfileEnabledChange(AppProfile profile)
+    {
         var loc = LocalizationService.Instance;
-        profile.Enabled = !profile.Enabled;
         SaveSettingsOnly(createAutoBackup: true);
         var res = _deploymentService.SyncDirectory(profile.DirectoryPath, Profiles);
+        HasUnsavedChanges = !res.Success && profile.Enabled;
         StatusMessage = loc.Format("MsgToggleFmt",
             profile.ExeName,
             profile.Enabled ? loc["MsgEnabled"] : loc["MsgDisabled"],
             res.Message);
         ProfilesChanged?.Invoke(this, EventArgs.Empty);
+
+        if (!res.Success && res.RequiresElevation && profile.Enabled)
+        {
+            RequestElevateAsAdmin?.Invoke(this, profile.DirectoryPath);
+        }
     }
 
     public void LaunchProfile(AppProfile profile)
@@ -475,7 +503,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private void UndeploySelectedProfile()
     {
         if (SelectedProfile == null) return;
-        SelectedProfile.Enabled = false;
+        _suppressEnabledSync = true;
+        try
+        {
+            SelectedProfile.Enabled = false;
+        }
+        finally
+        {
+            _suppressEnabledSync = false;
+        }
         SaveSettingsOnly(createAutoBackup: true);
         var res = _deploymentService.SyncDirectory(SelectedProfile.DirectoryPath, Profiles);
         StatusMessage = LocalizationService.Instance.Format("MsgUndeployedFmt", SelectedProfile.ExeName, res.Message);
@@ -680,6 +716,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void AttachDeviceHandlers(AppProfile profile)
     {
+        profile.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(AppProfile.Enabled) && !_suppressEnabledSync)
+            {
+                ApplyProfileEnabledChange(profile);
+            }
+        };
+
         foreach (var d in profile.Devices)
         {
             HookSingleDevice(profile, d);

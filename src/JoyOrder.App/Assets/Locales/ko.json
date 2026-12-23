@@ -27,6 +27,7 @@
   "EmptyDevicesTitle": "현재 인식된 조이스틱 디바이스가 없습니다.",
   "EmptyDevicesSubtitle": "조이스틱/게임패드를 PC에 연결한 뒤 상단의 [새로고침] 버튼을 누르세요.",
   "BtnUndeploy": "적용 해제 (프록시 제거)",
+  "BtnEnableProxy": "다시 활성화 (프록시 적용)",
   "BtnCleanDisconnected": "미연결 장치 정리",
   "BtnLaunchApp": "▶ 대상 앱 실행",
   "BtnSaveAndApply": "설정 저장 및 적용",

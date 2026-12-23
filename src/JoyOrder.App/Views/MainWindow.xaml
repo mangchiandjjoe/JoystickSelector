@@ -487,9 +487,24 @@
                         <DockPanel Grid.Row="3" Margin="0,12,0,0">
                             <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
                                 <Button Content="{Binding [BtnUndeploy], Source={x:Static services:LocalizationService.Instance}}"
-                                        Command="{Binding UndeployProfileCommand}"
+                                        Command="{Binding ToggleProfileEnabledCommand}"
+                                        Visibility="{Binding SelectedProfile.Enabled, Converter={StaticResource BoolToVis}}"
                                         Style="{StaticResource DangerButton}"
                                         Margin="0,0,8,0"/>
+                                <Button Content="{Binding [BtnEnableProxy], Source={x:Static services:LocalizationService.Instance}}"
+                                        Command="{Binding ToggleProfileEnabledCommand}"
+                                        Margin="0,0,8,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource SuccessButton}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedProfile.Enabled}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
                                 <Button Content="{Binding [BtnCleanDisconnected], Source={x:Static services:LocalizationService.Instance}}"
                                         Command="{Binding RemoveDisconnectedDevicesCommand}"
                                         Style="{StaticResource SecondaryButton}"/>

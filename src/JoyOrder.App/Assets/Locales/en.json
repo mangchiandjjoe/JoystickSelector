@@ -27,6 +27,7 @@
   "EmptyDevicesTitle": "No joysticks currently detected.",
   "EmptyDevicesSubtitle": "Connect your joystick/gamepad and click [Refresh] above.",
   "BtnUndeploy": "Disable & Remove Proxy",
+  "BtnEnableProxy": "Enable & Apply Proxy",
   "BtnCleanDisconnected": "Clean Disconnected",
   "BtnLaunchApp": "▶ Launch App",
   "BtnSaveAndApply": "Save & Apply",

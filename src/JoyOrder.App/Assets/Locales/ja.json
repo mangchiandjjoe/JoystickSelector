@@ -27,6 +27,7 @@
   "EmptyDevicesTitle": "接続されたジョイスティックがありません。",
   "EmptyDevicesSubtitle": "ジョイスティックを接続して上部の [更新] をクリックしてください。",
   "BtnUndeploy": "無効化・プロキシ削除",
+  "BtnEnableProxy": "再有効化・プロキシ適用",
   "BtnCleanDisconnected": "未接続を整理",
   "BtnLaunchApp": "▶ アプリ起動",
   "BtnSaveAndApply": "保存して適用",

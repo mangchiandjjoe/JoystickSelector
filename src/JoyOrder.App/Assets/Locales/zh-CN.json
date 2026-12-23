@@ -27,6 +27,7 @@
   "EmptyDevicesTitle": "当前未检测到任何摇杆设备。",
   "EmptyDevicesSubtitle": "请连接摇杆或手柄后点击上方的 [刷新] 按钮。",
   "BtnUndeploy": "禁用并移除代理",
+  "BtnEnableProxy": "重新启用并应用代理",
   "BtnCleanDisconnected": "清理未连接设备",
   "BtnLaunchApp": "▶ 启动应用",
   "BtnSaveAndApply": "保存并应用",
