@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Added open-source [`PRIVACY.md`](PRIVACY.md) Privacy Policy and linked it from `CODE_SIGNING.md` and `README.md`.
 - Added MIT [`LICENSE`](LICENSE), SignPath Foundation [`CODE_SIGNING.md`](CODE_SIGNING.md) policy, and GitHub Actions build/signing/release workflow (`.github/workflows/release.yml`).
 
 ## [1.4.0] - 2026-12-23

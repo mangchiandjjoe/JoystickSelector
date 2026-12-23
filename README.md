@@ -117,7 +117,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history. Every binary rele
 - **[Keep a Changelog](https://github.com/olivierlacan/keep-a-changelog)** (MIT License) — Changelog format used in [`CHANGELOG.md`](CHANGELOG.md).
 - **[Semantic Versioning](https://github.com/semver/semver)** (CC-BY-3.0) — Versioning scheme used for releases.
 
-## Code Signing Policy & License
+## Code Signing Policy, Privacy & License
 
 - **Code Signing**: Free open-source code signing setup for [SignPath Foundation](https://signpath.org/) — see [CODE_SIGNING.md](CODE_SIGNING.md).
+- **Privacy Policy**: Zero telemetry / local-only operation — see [PRIVACY.md](PRIVACY.md).
 - **License**: [MIT License](LICENSE).

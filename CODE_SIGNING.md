@@ -15,4 +15,4 @@ This project intends to use free code signing provided by [SignPath.io](https://
 
 ## Privacy Policy
 
-This program will **not** transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+This program will **not** transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [`PRIVACY.md`](PRIVACY.md) for the full Privacy Policy.
