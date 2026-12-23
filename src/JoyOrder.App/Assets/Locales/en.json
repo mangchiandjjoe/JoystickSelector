@@ -1,7 +1,7 @@
 {
   "_meta.name": "English",
-  "AppTitle": "JoySelector — Per-Application Joystick Selector",
-  "TrayTooltip": "JoySelector — Per-Application Joystick Selector",
+  "AppTitle": "JoySelector — Application Joystick Selector",
+  "TrayTooltip": "JoySelector — Application Joystick Selector",
   "SidebarTitle": "Target Applications",
   "SidebarHint": "Drag & drop .exe files here to add",
   "BtnAdd": "+ Add",

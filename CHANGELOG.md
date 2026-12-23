@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- Removed `Per-` from the English application title, tray tooltip, and README heading (`JoySelector — Application Joystick Selector`).
+
 ## [1.2.1] - 2026-12-23
 
 ### Added

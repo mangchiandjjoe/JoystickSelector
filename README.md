@@ -1,4 +1,4 @@
-# JoySelector — Per-Application Joystick Selector (Windows Only)
+# JoySelector — Application Joystick Selector (Windows Only)
 
 > **Platform:** Windows only (Windows 10 / 11, x64 host; supports both 64-bit and 32-bit target applications).
 

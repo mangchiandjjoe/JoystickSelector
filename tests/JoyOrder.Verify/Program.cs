@@ -55,7 +55,7 @@ try
 
     // 0. Test LocalizationService defaults to English and supports live ko/ja switching
     Assert(LocalizationService.Instance.CurrentLanguage == "en", "Default language is English (en)");
-    Assert(LocalizationService.Instance["AppTitle"].Contains("Per-Application Joystick Selector"), "English AppTitle loaded");
+    Assert(LocalizationService.Instance["AppTitle"].Contains("Application Joystick Selector"), "English AppTitle loaded");
     LocalizationService.Instance.SetLanguage("ko");
     Assert(LocalizationService.Instance["BadgeHidden"] == "숨김", "Korean localization loaded live");
     LocalizationService.Instance.SetLanguage("ja");
