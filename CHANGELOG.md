@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to **JoySelector** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Documentation
+- Explicitly stated that **JoySelector** is **Windows only** (Windows 10/11 x64 host; supports x64 and x86 target apps).
+- Added real-world usage scenarios (e.g., IL-2 8-joystick limit, avoiding physical USB unplugging/hub switching, per-executable profiles, automatic detection on launch).
+- Added application screenshot ([docs/screenshot.png](docs/screenshot.png)).
+- Added `CHANGELOG.md` and linked it from `README.md`.
+
+## [1.1.0] - 2026-12-22
+
+### Changed
+- Renamed application, standalone executable (`JoySelector.exe`), window titles, tray tooltip, startup registry key, locales (`en`, `ko`, `ja`), and GitHub repository from **JoyOrder** to **JoySelector** (*Per-Application Joystick Selector* / *어플리케이션별 조이스틱 선택기*).
+- Simplified UI to **checkbox enable/disable only** with **Active / Hidden** badges (removed `▲`/`▼` reorder buttons and `#0`/`#1` order badges).
+- Updated DirectInput8 and WinMM proxy DLLs to filter selected devices while preserving natural system enumeration order.
+
+### Removed
+- Removed joystick ordering controls (`MoveUp`, `MoveDown`, `MoveTop`, `MoveBottom`) and order-number badges.
+
+### Verified
+- Rebuilt native x64/x86 proxy DLLs and standalone single-file `JoySelector.exe`.
+- All unit and integration tests in `tests/JoyOrder.Verify` passed.
+
+## [1.0.0] - 2026-12-22
+
+### Added
+- **Native Proxy DLLs (x64 & x86)**:
+  - `dinput8.dll`: `IDirectInput8A/W` device filtering (`EnumDevices`, `EnumDevicesBySemantics`, `CreateDevice`, `GetDeviceStatus`) while preserving keyboards and mice.
+  - `winmm.dll`: Joystick API filtering (`joyGetDevCapsA/W`, `joyGetPos`, `joyGetPosEx`, etc.) with 170 lazy-forwarded system exports.
+  - `xinput1_4.dll`, `xinput1_3.dll`, `xinput9_1_0.dll`: XInput slot filtering/remapping.
+  - Per-executable `[profile:<exe>]` configuration isolation via `joyorder.ini` and safe `.joyorder.bak` backup/restore for pre-existing third-party DLLs.
+- **Windows System Tray Manager (.NET 10 WPF)**:
+  - Direct Win32 `Shell_NotifyIconW` tray icon host with `TaskbarCreated` auto-recovery and multi-resolution `.ico`.
+  - Single-instance protection, right-click context menu, drag-and-drop `.exe` support, automatic PE x64/x86 detection, and optional Windows startup.
+- **Multi-Language Support (i18n)**:
+  - English (default), 한국어, and 日本語 built in, switchable live from the UI or tray menu; extensible via `%AppData%\JoyOrder\locales\*.json`.
+- **Storage & Backups**:
+  - Switchable **JSON** (`profiles.json`) and **YAML** (`profiles.yaml`) storage with automatic rolling backups (up to 20 snapshots) and manual Backup/Restore.
+- **Built-in Debug Log Viewer**:
+  - View `<TargetAppDir>\joyorder_debug.log` and `%AppData%\JoyOrder\error.log` with 1-second auto-refresh, copy, clear, open folder, and one-click enable.
+- **Window Position Persistence**:
+  - Remembers main window position, size, and maximized state across restarts with multi-monitor safety.
