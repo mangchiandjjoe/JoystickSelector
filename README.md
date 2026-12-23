@@ -23,7 +23,7 @@
   - Unifies **DirectInput8**, **WinMM**, and **XInput** (`xinput1_4`, `xinput1_3`, `xinput9_1_0`) devices.
   - Toggle checkboxes to enable or hide individual joysticks with live `joyorder.ini` sync and safe `.joyorder.bak` backup/restore for any pre-existing non-JoySelector DLLs.
 - **Multi-Language Support (English Default)**
-  - Built-in **English** (default), **한국어**, and **日本語**, switchable live from the UI or tray menu.
+  - Built-in **English** (default), **한국어**, **日本語**, and **简体中文** (`zh-CN`), switchable live from the UI or tray menu.
   - Extensible: drop any additional `<lang>.json` locale pack into `%AppData%\JoyOrder\locales\` and restart JoySelector to pick it up automatically.
 - **JSON / YAML Storage & Backup / Restore**
   - Switch primary storage format between **JSON** (`profiles.json`) and **YAML** (`profiles.yaml`) in `%AppData%\JoyOrder\`.

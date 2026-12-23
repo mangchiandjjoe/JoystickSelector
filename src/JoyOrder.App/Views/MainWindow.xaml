@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterScreen"
         Background="#0F172A"
         Foreground="#F1F5F9"
-        FontFamily="Segoe UI, Malgun Gothic, Meiryo, sans-serif"
+        FontFamily="Segoe UI, Malgun Gothic, Microsoft YaHei, Meiryo, sans-serif"
         AllowDrop="True"
         Drop="Window_Drop"
         DragOver="Window_DragOver">

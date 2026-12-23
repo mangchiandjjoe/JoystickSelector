@@ -60,6 +60,8 @@ try
     Assert(LocalizationService.Instance["BadgeHidden"] == "숨김", "Korean localization loaded live");
     LocalizationService.Instance.SetLanguage("ja");
     Assert(LocalizationService.Instance["BadgeHidden"] == "非表示", "Japanese localization loaded live");
+    LocalizationService.Instance.SetLanguage("zh-CN");
+    Assert(LocalizationService.Instance["BadgeHidden"] == "隐藏", "Simplified Chinese localization loaded live");
     LocalizationService.Instance.SetLanguage("en");
     Assert(LocalizationService.Instance["BadgeHidden"] == "Hidden", "Restored English localization");
 

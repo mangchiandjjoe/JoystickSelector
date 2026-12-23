@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterOwner"
         Background="#0F172A"
         Foreground="#F1F5F9"
-        FontFamily="Segoe UI, Malgun Gothic, sans-serif">
+        FontFamily="Segoe UI, Malgun Gothic, Microsoft YaHei, Meiryo, sans-serif">
 
     <Window.Resources>
         <Style x:Key="ToolButton" TargetType="Button">
