@@ -1,12 +1,12 @@
-# JoySelector — Application Joystick Selector (Windows Only)
+# JoystickSelector — Application Joystick Selector (Windows Only)
 
 > **Platform:** Windows only (Windows 10 / 11, x64 host; supports both 64-bit and 32-bit target applications).
 
-**JoySelector** is a **Windows-only** system tray utility that helps you expose **only the selected joystick devices** to each application when multiple joysticks, throttles, rudder pedals, or controllers are connected to your PC.
+**JoystickSelector** is a **Windows-only** system tray utility that helps you expose **only the selected joystick devices** to each application when multiple joysticks, throttles, rudder pedals, or controllers are connected to your PC.
 
-![JoySelector Screenshot](docs/screenshot.png)
+![JoystickSelector Screenshot](docs/screenshot.png)
 
-## Why JoySelector?
+## Why JoystickSelector?
 
 - **Bypass Device Count Limits (e.g., IL-2 8-Joystick Limit)**: Simulators such as **IL-2 Sturmovik** only recognize up to **8 joystick devices**. By hiding unnecessary devices and enabling only the ones you need, you can keep using your preferred flight/racing hardware without hitting the limit.
 - **Stop Unplugging USB Cables or Flipping Hub Switches**: Disable conflicting devices or controllers that send unwanted/noisy inputs in software—no need to physically unplug USB cables or toggle powered USB hub switches every time you switch games.
@@ -36,7 +36,7 @@
 
 ## How to Use
 
-1. **Run JoySelector**: Launch `dist\JoySelector.exe` (no installation or .NET runtime required). Pass `--minimized` to start directly in the system tray.
+1. **Run JoystickSelector**: Launch `dist\JoystickSelector.exe` (no installation or .NET runtime required). Pass `--minimized` to start directly in the system tray.
 2. **Add a Target Application (`.exe`)**: Click **`+ Add`** in the left sidebar or **drag & drop** the application's `.exe` file onto the window.
    - JoySelector automatically detects whether the binary is `x64` or `x86` (32-bit).
 3. **Select & Order Joysticks**:
@@ -60,7 +60,7 @@
 
 > **지원 운영체제:** **Windows 전용** (Windows 10 / 11 64비트 환경 · 대상 앱은 64비트 및 32비트 모두 지원)
 
-**JoySelector**는 **Windows 운영체제 전용** 소프트웨어로, 여러 개의 조이스틱이 연결되어 있을 경우 어플리케이션별로 **선택된 조이스틱 디바이스만 인식**되도록 도와주는 시스템 트레이 유틸리티입니다.
+**JoystickSelector**는 **Windows 운영체제 전용** 소프트웨어로, 여러 개의 조이스틱이 연결되어 있을 경우 어플리케이션별로 **선택된 조이스틱 디바이스만 인식**되도록 도와주는 시스템 트레이 유틸리티입니다.
 
 - **조이스틱 인식 개수 제한 해결 (예: IL-2 8개 제한)**: **IL-2**와 같이 최대 **8개의 조이스틱만 인식**하는 어플리케이션에서 불필요한 조이스틱을 감추고 필요한 조이스틱 디바이스만 활성화하여 원하는 장비를 사용할 수 있게 해줍니다.
 - **USB 분리·허브 스위치 조작 불필요**: 조이스틱 디바이스 간 충돌이 발생하거나 불필요한 입력을 보내는 디바이스를 소프트웨어적으로 비활성화할 수 있어, 매번 USB 케이블을 뽑거나 USB 허브 스위치를 일일이 켜고 끄지 않아도 됩니다.
@@ -69,7 +69,7 @@
 
 ## 사용법
 
-1. **JoySelector 실행**: `dist\JoySelector.exe`를 실행합니다(별도 설치나 .NET 런타임 불필요). `--minimized` 옵션을 주면 시작 시 바로 시스템 트레이로 들어갑니다.
+1. **JoystickSelector 실행**: `dist\JoystickSelector.exe`를 실행합니다(별도 설치나 .NET 런타임 불필요). `--minimized` 옵션을 주면 시작 시 바로 시스템 트레이로 들어갑니다.
 2. **대상 어플리케이션(`.exe`) 추가**: 좌측 상단의 **`+ Add`** 버튼을 누르거나 실행 파일(`.exe`)을 창으로 **드래그 앤 드롭**합니다.
    - 64비트(`x64`) / 32비트(`x86`) 아키텍처가 자동으로 판별됩니다.
 3. **조이스틱 선택 및 순서 지정**:
@@ -91,7 +91,7 @@
 
 Run the standalone single-file executable (includes .NET runtime, WPF UI, locales, and all 10 x64/x86 proxy DLLs):
 ```powershell
-.\dist\JoySelector.exe
+.\dist\JoystickSelector.exe
 ```
 Pass `--minimized` to start quietly in the system tray.
 

@@ -5,7 +5,7 @@ namespace JoyOrder.App.Services;
 public static class StartupService
 {
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string AppValueName = "JoySelector";
+    private const string AppValueName = "JoystickSelector";
 
     public static bool IsRunAtStartupEnabled()
     {

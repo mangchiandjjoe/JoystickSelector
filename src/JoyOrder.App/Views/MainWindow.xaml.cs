@@ -72,9 +72,9 @@ public partial class MainWindow : Window
         var ver = Assembly.GetExecutingAssembly().GetName().Version;
         string verText = ver != null ? $"v{ver.Major}.{ver.Minor}.{Math.Max(0, ver.Build)}" : string.Empty;
         string rawTitle = LocalizationService.Instance["AppTitle"];
-        if (!string.IsNullOrEmpty(verText) && rawTitle.StartsWith("JoySelector ", StringComparison.Ordinal))
+        if (!string.IsNullOrEmpty(verText) && rawTitle.StartsWith("JoystickSelector ", StringComparison.Ordinal))
         {
-            Title = $"JoySelector {verText} {rawTitle["JoySelector ".Length..]}";
+            Title = $"JoystickSelector {verText} {rawTitle["JoystickSelector ".Length..]}";
         }
         else if (!string.IsNullOrEmpty(verText))
         {
